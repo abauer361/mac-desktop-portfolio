@@ -1,0 +1,22 @@
+/* Phones and tablets only: swaps the 14 MB desktop wallpaper for a small one
+   before it starts downloading. It has to load with the page, not with the
+   phone code, which is why it lives outside src/components/phone. */
+@media (max-width: 768px), (hover: none) and (pointer: coarse) {
+  html body,
+  html.dark body {
+    background-color: #2350c8;
+    background-image: url("./images/phone/wallpaper-portrait.webp");
+    background-attachment: scroll;
+  }
+}
+
+/* The wide crop shows the pale rays behind the icons, so darken it slightly to
+   keep their white labels readable */
+@media (max-width: 768px) and (min-aspect-ratio: 1 / 1),
+  (hover: none) and (pointer: coarse) and (min-aspect-ratio: 1 / 1) {
+  html body,
+  html.dark body {
+    background-image: linear-gradient(rgba(8, 12, 64, 0.3), rgba(8, 12, 64, 0.3)),
+      url("./images/phone/wallpaper-landscape.webp");
+  }
+}

@@ -98,6 +98,13 @@ export default MyApp;
 
 That's it! Your app will now appear on the desktop and be fully functional.
 
+### On Phones and Tablets
+
+Visitors on a phone or tablet get an iPhone-style home screen instead of the desktop, and your new app shows up there on its own, running full screen. Two optional extras:
+
+- Add a 180px square icon to `src/images/phone/icons/`, named after the icon's export (`myApp.webp`), so it fills its tile
+- If the app needs a different layout on a phone, add a version to `src/components/phone/apps/` and list it in `src/components/phone/AppContent.jsx`
+
 ## Adding Locations to the Map
 
 Want to show off your travels? Add locations to the interactive map:
