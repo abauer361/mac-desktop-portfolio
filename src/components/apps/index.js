@@ -17,6 +17,7 @@ import Bland from "./Bland.jsx";
 import Handwriting from "./Handwriting.jsx";
 import Veriff from "./Veriff.jsx";
 import Mil from "./Mil.jsx";
+import SkiHouse from "./SkiHouse.jsx";
 
 export {
   Spotify,
@@ -37,4 +38,5 @@ export {
   Handwriting,
   Veriff,
   Mil,
+  SkiHouse,
 };

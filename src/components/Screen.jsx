@@ -19,6 +19,7 @@ import {
   Handwriting,
   Veriff,
   Mil,
+  SkiHouse,
 } from "./apps";
 
 const Screen = ({ app }) => {
@@ -59,6 +60,8 @@ const Screen = ({ app }) => {
       return <Veriff />;
     case "Mil":
       return <Mil />;
+    case "Ski House":
+      return <SkiHouse />;
     default:
       return <div>App has not been created yet!</div>;
   }

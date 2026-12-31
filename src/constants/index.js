@@ -21,6 +21,7 @@ import {
   // handwriting,
   veriff,
   mil,
+  skiHouse,
 } from "../images/app_icons";
 
 export const dockerApps = [
@@ -108,5 +109,9 @@ export const desktopApps = [
   {
     photo: mil,
     label: "Mil",
+  },
+  {
+    photo: skiHouse,
+    label: "Ski House",
   },
 ];

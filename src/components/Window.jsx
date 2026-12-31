@@ -10,7 +10,7 @@ import Screen from "./Screen";
 import { topBarNames } from ".";
 
 // Apps that need more height than the default window.
-const fittedApps = ["Veriff", "Mil"];
+const fittedApps = ["Veriff", "Mil", "Ski House"];
 
 // Sits under the menu bar and above the dock, so the embedded flow
 // opens already fitted to the desktop instead of a short default window.

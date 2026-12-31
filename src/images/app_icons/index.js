@@ -19,6 +19,7 @@ import bland from "./bland.png";
 import handwriting from "./handwriting.png";
 import veriff from "./veriff.png";
 import mil from "./mil.svg";
+import skiHouse from "./skiHouse.svg";
 
 export {
   contacts,
@@ -41,4 +42,5 @@ export {
   handwriting,
   veriff,
   mil,
+  skiHouse,
 };
