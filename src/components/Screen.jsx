@@ -18,6 +18,7 @@ import {
   Bland,
   Handwriting,
   Veriff,
+  Mil,
 } from "./apps";
 
 const Screen = ({ app }) => {
@@ -56,6 +57,8 @@ const Screen = ({ app }) => {
       return <Handwriting />;
     case "Veriff":
       return <Veriff />;
+    case "Mil":
+      return <Mil />;
     default:
       return <div>App has not been created yet!</div>;
   }

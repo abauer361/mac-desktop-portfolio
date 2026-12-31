@@ -20,6 +20,7 @@ import {
   bland,
   // handwriting,
   veriff,
+  mil,
 } from "../images/app_icons";
 
 export const dockerApps = [
@@ -103,5 +104,9 @@ export const desktopApps = [
   {
     photo: veriff,
     label: "Veriff",
+  },
+  {
+    photo: mil,
+    label: "Mil",
   },
 ];

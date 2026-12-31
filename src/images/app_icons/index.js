@@ -18,6 +18,7 @@ import linkedin from "./linkedin.png";
 import bland from "./bland.png";
 import handwriting from "./handwriting.png";
 import veriff from "./veriff.png";
+import mil from "./mil.svg";
 
 export {
   contacts,
@@ -39,4 +40,5 @@ export {
   bland,
   handwriting,
   veriff,
+  mil,
 };

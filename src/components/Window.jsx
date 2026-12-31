@@ -9,9 +9,12 @@ import closeX from "../images/window_controls/closeX.png";
 import Screen from "./Screen";
 import { topBarNames } from ".";
 
+// Apps that need more height than the default window.
+const fittedApps = ["Veriff", "Mil"];
+
 // Sits under the menu bar and above the dock, so the embedded flow
 // opens already fitted to the desktop instead of a short default window.
-const veriffWindowLayout = () => {
+const fittedWindowLayout = () => {
   const top = 36;
   const side = 36;
   const dockClearance = 108;
@@ -30,8 +33,8 @@ const veriffWindowLayout = () => {
 
 const Window = ({ isOpen, title, onClose, zInd, onFocus }) => {
   const [position, setPosition] = useState(() => {
-    if (title === "Veriff") {
-      const layout = veriffWindowLayout();
+    if (fittedApps.includes(title)) {
+      const layout = fittedWindowLayout();
       return { x: layout.x, y: layout.y };
     }
     return {
@@ -44,8 +47,8 @@ const Window = ({ isOpen, title, onClose, zInd, onFocus }) => {
   const [isResizing, setIsResizing] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [windowSize, setWindowSize] = useState(() => {
-    if (title === "Veriff") {
-      const layout = veriffWindowLayout();
+    if (fittedApps.includes(title)) {
+      const layout = fittedWindowLayout();
       return { width: layout.width, height: layout.height };
     }
     return { width: 1000, height: 500 };
