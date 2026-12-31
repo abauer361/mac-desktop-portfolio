@@ -7,6 +7,7 @@ import Notes from "./apps/Notes";
 import Photos from "./apps/Photos";
 import Terminal from "./apps/Terminal";
 import Trash from "./apps/Trash";
+import VSCode from "./apps/VSCode";
 import WebApp from "./apps/WebApp";
 
 // Apps whose desktop version needs a window, a mouse or a keyboard get a phone
@@ -21,6 +22,7 @@ const phoneApps = {
   Photos,
   Terminal,
   Trash,
+  "VS Code": VSCode,
 };
 
 const AppContent = ({ app, onSwitchApp }) => {

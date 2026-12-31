@@ -98,12 +98,14 @@ Small screens (768px and under) and touch devices get an iOS-style experience in
 
 - **Phone.jsx**: Which app is open, and switching between apps
 - **HomeScreen.jsx**: Icon grid, pages, dock and the About Andrew widget
-- **AppLayer.jsx**: Open/close animation, home bar, swipe up to close
+- **AppLayer.jsx**: Open/close animation, home bar, swipe up to close. Don't call `focus()` in response to a tap: phones can answer it with the keyboard
 - **AppContent.jsx**: App router. Labels listed there have a phone version in `phone/apps/`; everything else runs its desktop component from `Screen.jsx` full screen
 - **registry.js**: Builds the phone's app list from `dockerApps` and `desktopApps`
 - **backStack.js**: Makes the browser's back button and gesture close pages and apps
 - **chrome.js**: Background color behind each app and its home bar
 - **ui.jsx**: Navigation screens and grouped lists
+- **links.js**: Links that open in place so iOS can hand them to an installed app (LinkedIn)
+- **apps/VSCode.jsx**: Browses this repo's own source, bundled at build time. Root files are listed by name; don't widen that to a wildcard, or private files could be published
 - **phone.css**: All phone styles, as `ph-` classes. Tailwind doesn't scan this folder, so utility classes only work here if the desktop also uses them
 - **src/phone-wallpaper.css**: Small wallpaper for these devices, loaded with the page
 

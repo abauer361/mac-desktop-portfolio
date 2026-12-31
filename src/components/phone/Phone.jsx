@@ -22,7 +22,7 @@ const setMeta = (name, content) => {
 const HOME_TINT = "#5fa9b4";
 
 const Phone = () => {
-  const [open, setOpen] = useState(null); // { app, origin }
+  const [open, setOpen] = useState(null); // { app, origin, isKeyboard }
   const [isClosing, setIsClosing] = useState(false);
   const layerRef = useRef(null);
 
@@ -41,22 +41,22 @@ const Phone = () => {
   const tint = open && !isClosing ? chromeFor(open.app.label).background : HOME_TINT;
   useEffect(() => setMeta("theme-color", tint), [tint]);
 
-  const openApp = useCallback((app, origin) => {
+  const openApp = useCallback((app, origin, isKeyboard) => {
     setIsClosing(false);
-    setOpen({ app, origin });
+    setOpen({ app, origin, isKeyboard });
     pushBack(() => layerRef.current?.close());
   }, []);
 
   // One app opening another, e.g. Contacts to Contact Me
   const switchApp = useCallback((label) => {
     const app = findApp(label);
-    if (app) setOpen({ app, origin: null });
+    if (app) setOpen({ app, origin: null, isKeyboard: false });
   }, []);
 
   const handleClosed = useCallback(() => {
     clearBack();
     setOpen((current) => {
-      current?.origin?.focus?.({ preventScroll: true });
+      if (current?.isKeyboard) current.origin.focus({ preventScroll: true });
       return null;
     });
     setIsClosing(false);
@@ -71,6 +71,7 @@ const Phone = () => {
           ref={layerRef}
           app={open.app}
           origin={open.origin}
+          isKeyboard={open.isKeyboard}
           onSwitchApp={switchApp}
           onClosing={() => setIsClosing(true)}
           onClosed={handleClosed}

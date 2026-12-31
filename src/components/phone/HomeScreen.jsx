@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from "react";
+import { opensNativeApp } from "./links";
 import { dockApps, findApp, gridApps } from "./registry";
 import headshot from "../../images/phone/headshot.webp";
 
@@ -22,6 +23,9 @@ const measure = (width, height) => {
   return { cols, rowHeight, hasWidget, pages };
 };
 
+// Enter or Space on a real keyboard, rather than a tap
+const isFromKeyboard = (e) => e.detail === 0;
+
 const AppIcon = ({ app, onOpen, isLabeled }) => {
   const tile = (
     <>
@@ -42,9 +46,13 @@ const AppIcon = ({ app, onOpen, isLabeled }) => {
       <a
         className="ph-icon"
         href={app.externalLink}
-        target="_blank"
-        rel="noreferrer"
-        aria-label={`${app.label}, opens in a new tab`}
+        {...(opensNativeApp(app.externalLink)
+          ? { "aria-label": app.label }
+          : {
+              target: "_blank",
+              rel: "noreferrer",
+              "aria-label": `${app.label}, opens in a new tab`,
+            })}
       >
         {tile}
       </a>
@@ -55,7 +63,7 @@ const AppIcon = ({ app, onOpen, isLabeled }) => {
       type="button"
       className="ph-icon"
       aria-label={app.label}
-      onClick={(e) => onOpen(app, e.currentTarget)}
+      onClick={(e) => onOpen(app, e.currentTarget, isFromKeyboard(e))}
     >
       {tile}
     </button>
@@ -68,7 +76,7 @@ const AboutWidget = ({ onOpen }) => {
     <button
       type="button"
       className="ph-widget"
-      onClick={(e) => onOpen(app, e.currentTarget)}
+      onClick={(e) => onOpen(app, e.currentTarget, isFromKeyboard(e))}
     >
       <span className="ph-widget-card" data-tile>
         <span className="ph-widget-text">

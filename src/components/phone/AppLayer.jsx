@@ -44,7 +44,7 @@ const iconFrame = (layer, origin) => {
 };
 
 const AppLayer = forwardRef(
-  ({ app, origin, onSwitchApp, onClosing, onClosed }, ref) => {
+  ({ app, origin, isKeyboard, onSwitchApp, onClosing, onClosed }, ref) => {
     const layerRef = useRef(null);
     const coverRef = useRef(null);
     const closing = useRef(false);
@@ -59,7 +59,8 @@ const AppLayer = forwardRef(
 
     useLayoutEffect(() => {
       const layer = layerRef.current;
-      layer.focus({ preventScroll: true });
+      // Moving focus during a tap can bring up the on-screen keyboard
+      if (isKeyboard) layer.focus({ preventScroll: true });
       const icon = prefersReducedMotion() ? null : iconFrame(layer, origin);
       if (!icon) {
         layer.animate([{ opacity: 0 }, { opacity: 1 }], 180);
@@ -71,7 +72,7 @@ const AppLayer = forwardRef(
         [{ opacity: 1 }, { opacity: 1, offset: 0.12 }, { opacity: 0 }],
         { duration: OPEN.duration * 0.5 }
       );
-    }, [origin]);
+    }, [origin, isKeyboard]);
 
     const close = () => {
       if (closing.current) return;

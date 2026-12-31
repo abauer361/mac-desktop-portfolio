@@ -319,10 +319,10 @@
 .ph-app:has(.ph-viewer) {
   background: #000 !important;
 }
-.ph-app:has(.ph-detail:not(.is-leaving)) {
+.ph-app:not(.is-dark):has(.ph-detail:not(.is-leaving)) {
   background: #fff !important;
 }
-.ph-app:has(.is-split) {
+.ph-app:not(.is-dark):has(.is-split) {
   background: linear-gradient(
       90deg,
       var(--grouped) 319px,
@@ -992,6 +992,130 @@
   line-height: 1.25;
 }
 
+/* ---------- VS Code ---------- */
+
+.ph-vscode {
+  --blue: #4daafc;
+  --ink: #fff;
+  --line: #2b2b2b;
+  color: #ccc;
+}
+.ph-vscode .ph-pane {
+  background: #1f1f1f;
+}
+.ph-vscode .ph-navbar-title,
+.ph-vscode .ph-large-title {
+  color: #fff;
+}
+.ph-tree-row {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-right: 14px;
+  font-size: 16px;
+  text-align: left;
+}
+.ph-tree-row > svg,
+.ph-file-icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+.ph-file-icon {
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+.ph-file-icon svg {
+  width: 17px;
+  height: 17px;
+}
+.ph-tree-row:active {
+  background: #37373d;
+}
+.is-split .ph-tree-row[aria-current] {
+  background: #04395e;
+  color: #fff;
+}
+.ph-tree-row:focus-visible {
+  outline-offset: -3px;
+}
+.ph-repo-link {
+  margin: 12px 0 24px;
+  padding-left: 14px;
+  color: var(--blue);
+}
+.ph-breadcrumb {
+  padding: 2px 14px 10px;
+  font-size: 13px;
+  color: #a0a0a0;
+  overflow-wrap: anywhere;
+}
+/* Long lines wrap, so reading never needs a sideways scroll */
+.ph-code {
+  padding-bottom: 32px;
+  font: 13px/1.6 ui-monospace, Menlo, deja-vu, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+  counter-reset: line;
+}
+.ph-code code {
+  font: inherit;
+}
+.ph-line {
+  position: relative;
+  display: block;
+  padding: 0 14px 0 48px;
+  counter-increment: line;
+}
+.ph-line::before {
+  content: counter(line);
+  position: absolute;
+  left: 0;
+  width: 36px;
+  text-align: right;
+  color: #858585;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.ph-code-error {
+  padding: 72px 24px;
+  text-align: center;
+}
+/* VS Code's Dark Modern colours */
+.ph-code :is(.hljs-comment, .hljs-quote) {
+  color: #6a9955;
+}
+.ph-code :is(.hljs-keyword, .hljs-literal, .hljs-name, .hljs-selector-tag) {
+  color: #569cd6;
+}
+.ph-code :is(.hljs-string, .hljs-regexp, .hljs-code) {
+  color: #ce9178;
+}
+.ph-code .hljs-number {
+  color: #b5cea8;
+}
+.ph-code :is(.hljs-title, .hljs-built_in) {
+  color: #dcdcaa;
+}
+.ph-code :is(.hljs-attr, .hljs-attribute, .hljs-property, .hljs-params, .hljs-variable) {
+  color: #9cdcfe;
+}
+.ph-code :is(.hljs-title.class_, .hljs-type) {
+  color: #4ec9b0;
+}
+.ph-code :is(.hljs-selector-class, .hljs-selector-id, .hljs-selector-pseudo, .hljs-bullet) {
+  color: #d7ba7d;
+}
+.ph-code .hljs-section {
+  color: #569cd6;
+  font-weight: 700;
+}
+
 /* ---------- Embedded sites ---------- */
 
 .ph-web,
@@ -1003,7 +1127,10 @@
 .is-dark .ph-web {
   background: inherit;
 }
-.ph-web > iframe {
+.ph-site {
+  height: 100%;
+}
+.ph-site > iframe {
   width: 100%;
   height: 100%;
   border: 0;

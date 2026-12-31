@@ -52,7 +52,7 @@ export const Screen = ({ title, isLarge, back, onBack, className = "", children 
 // they sit side by side. `root` receives (openPage, currentPageId).
 export const NavStack = ({ title, className = "", initialPage, root }) => {
   const isSplit = useIsSplit();
-  const [page, setPage] = useState(null); // { id, content, hasHistory }
+  const [page, setPage] = useState(null); // { id, title, content, hasHistory }
   const [isLeaving, setIsLeaving] = useState(false);
   const timer = useRef(null);
 
@@ -94,6 +94,7 @@ export const NavStack = ({ title, className = "", initialPage, root }) => {
           className={`ph-pane ph-detail ${isLeaving ? "is-leaving" : ""}`}
         >
           <Screen
+            title={shown.title}
             back={title}
             onBack={
               isSplit ? undefined : page?.hasHistory ? goBack : dismiss

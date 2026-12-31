@@ -24,7 +24,7 @@ const thumbFor = (photo) => {
 
 const library = photos.map((photo) => ({ photo, thumb: thumbFor(photo) }));
 
-const Viewer = ({ startAt }) => {
+const Viewer = ({ startAt, isKeyboard }) => {
   const stripRef = useRef(null);
   const [index, setIndex] = useState(startAt);
   const indexRef = useRef(startAt);
@@ -36,11 +36,11 @@ const Viewer = ({ startAt }) => {
       strip.scrollLeft = indexRef.current * strip.clientWidth;
     };
     align();
-    strip.focus({ preventScroll: true });
+    if (isKeyboard) strip.focus({ preventScroll: true });
     const observer = new ResizeObserver(align);
     observer.observe(strip);
     return () => observer.disconnect();
-  }, []);
+  }, [isKeyboard]);
 
   const handleScroll = (e) => {
     const { scrollLeft, clientWidth } = e.currentTarget;
@@ -83,6 +83,7 @@ const Viewer = ({ startAt }) => {
 
 const Photos = () => {
   const [startAt, setStartAt] = useState(null);
+  const [isKeyboard, setIsKeyboard] = useState(false);
   const closeViewer = useCallback(() => setStartAt(null), []);
 
   return (
@@ -94,7 +95,8 @@ const Photos = () => {
               key={photo}
               type="button"
               aria-label={`Open photo ${i + 1}`}
-              onClick={() => {
+              onClick={(e) => {
+                setIsKeyboard(e.detail === 0);
                 setStartAt(i);
                 pushBack(closeViewer);
               }}
@@ -104,7 +106,9 @@ const Photos = () => {
           ))}
         </div>
       </Screen>
-      {startAt !== null && <Viewer startAt={startAt} />}
+      {startAt !== null && (
+        <Viewer startAt={startAt} isKeyboard={isKeyboard} />
+      )}
     </>
   );
 };
