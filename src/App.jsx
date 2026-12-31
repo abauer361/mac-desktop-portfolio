@@ -1,16 +1,24 @@
+import { lazy, Suspense } from "react";
 import "./App.css";
 import "./index.css";
+import "./phone-wallpaper.css";
 import MenuBar from "./components/MenuBar";
 import Dock from "./components/Dock";
 import Desktop from "./components/Desktop";
-import MobileWarning from "./components/MobileWarning.jsx";
-import { useIsMobile } from "./hooks/useIsMobile";
+import { useIsPhone } from "./hooks/useIsPhone";
+
+// Loaded on demand so the desktop never downloads the phone code
+const Phone = lazy(() => import("./components/phone/Phone.jsx"));
 
 function App() {
-  const isMobile = useIsMobile();
+  const isPhone = useIsPhone();
 
-  if (isMobile) {
-    return <MobileWarning />;
+  if (isPhone) {
+    return (
+      <Suspense fallback={null}>
+        <Phone />
+      </Suspense>
+    );
   }
 
   return (

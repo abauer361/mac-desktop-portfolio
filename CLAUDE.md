@@ -63,6 +63,7 @@ To add a new portfolio app:
 3. Create component in `src/components/apps/`
 4. Export component in `src/components/apps/index.js`
 5. Add case to switch statement in `src/components/Screen.jsx`
+6. Check it on a phone too: it appears there automatically (see Phones and Tablets)
 
 ### Environment Variables
 
@@ -91,9 +92,22 @@ BLAND_API_KEY=your_bland_api_key
 - **@emailjs/browser**: Contact form functionality
 - **@radix-ui/react-dropdown-menu**: Menu components
 
-### Mobile Handling
+### Phones and Tablets
 
-The app displays a mobile warning component (`MobileWarning.jsx`) on mobile devices using the `useIsMobile` hook, as the desktop interface is not optimized for mobile viewing.
+Small screens (768px and under) and touch devices get an iOS-style experience instead of the desktop: a home screen whose apps open full screen. `useIsPhone` decides, and `App.jsx` lazy-loads `src/components/phone/` so the desktop never downloads it. Keep the two apart: phone changes must not alter the desktop.
+
+- **Phone.jsx**: Which app is open, and switching between apps
+- **HomeScreen.jsx**: Icon grid, pages, dock and the About Andrew widget
+- **AppLayer.jsx**: Open/close animation, home bar, swipe up to close
+- **AppContent.jsx**: App router. Labels listed there have a phone version in `phone/apps/`; everything else runs its desktop component from `Screen.jsx` full screen
+- **registry.js**: Builds the phone's app list from `dockerApps` and `desktopApps`
+- **backStack.js**: Makes the browser's back button and gesture close pages and apps
+- **chrome.js**: Background color behind each app and its home bar
+- **ui.jsx**: Navigation screens and grouped lists
+- **phone.css**: All phone styles, as `ph-` classes. Tailwind doesn't scan this folder, so utility classes only work here if the desktop also uses them
+- **src/phone-wallpaper.css**: Small wallpaper for these devices, loaded with the page
+
+Images live in `src/images/phone/`: `icons/` (180px square tiles named after the `app_icons` exports), `thumbs/` (320px, same names as the originals in `photos_app_photos/`) and the wallpapers. An app or photo without one falls back to its desktop image.
 
 ### File Organization
 
@@ -102,5 +116,7 @@ The app displays a mobile warning component (`MobileWarning.jsx`) on mobile devi
 - `src/images/photos_app_photos/`: Photo gallery images
 - `src/images/wallpapers/`: Desktop backgrounds
 - `src/constants/`: App definitions and configuration
+- `src/components/phone/`: iOS-style phone and tablet experience
+- `src/images/phone/`: Phone-sized icons, thumbnails and wallpapers
 - `src/hooks/`: Custom React hooks
 - `src/lib/`: Utility functions

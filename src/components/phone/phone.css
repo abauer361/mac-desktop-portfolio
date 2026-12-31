@@ -1,0 +1,1064 @@
+/* The phone and tablet experience. Everything is scoped to .ph-* classes and
+   only loads on those devices, so nothing here can reach the desktop. */
+
+@font-face {
+  font-family: ph-sf;
+  src: url("/fonts/sf-pro-display-regular.woff2") format("woff2");
+  font-weight: 400;
+}
+@font-face {
+  font-family: ph-sf;
+  src: url("/fonts/sf-pro-display-bold.woff2") format("woff2");
+  font-weight: 600 700;
+}
+
+.ph-root {
+  --blue: #0068d9;
+  --ink: #000;
+  --ink-2: #63636a;
+  --line: rgba(60, 60, 67, 0.22);
+  --grouped: #f2f2f7;
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: manipulation;
+  font: 400 17px/1.35 -apple-system, ph-sf, system-ui, sans-serif;
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+:where(.ph-root) :is(button, input, textarea) {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+:where(.ph-root) :focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+.ph-root ::selection {
+  background: rgba(0, 104, 217, 0.25);
+}
+.ph-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* ---------- Home screen ---------- */
+
+.ph-home {
+  --icon: 60px;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--safe-t) + 14px) var(--safe-r) calc(var(--safe-b) + 12px)
+    var(--safe-l);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  transition: transform 0.46s var(--ease), opacity 0.3s;
+}
+.ph-home.is-covered {
+  transform: scale(0.9);
+  opacity: 0;
+}
+.ph-home :focus-visible {
+  outline-color: #fff;
+}
+.ph-pages {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: auto hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.ph-pages::-webkit-scrollbar {
+  display: none;
+}
+.ph-page {
+  flex: 0 0 100%;
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  padding: 0 14px;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.ph-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+.ph-tile {
+  display: block;
+  flex: none;
+  width: var(--icon);
+  height: var(--icon);
+  border-radius: calc(var(--icon) * 0.225);
+  overflow: hidden;
+  transition: filter 0.15s;
+}
+.ph-tile img,
+.ph-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Desktop icons have a margin around the artwork; zoom past it */
+.ph-root img.is-raw {
+  transform: scale(1.16);
+}
+.ph-icon:active .ph-tile,
+.ph-widget:active .ph-widget-card {
+  filter: brightness(0.7);
+}
+.ph-label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 15px;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+.ph-widget {
+  grid-column: span 4;
+  grid-row: span 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 0 calc((25% - var(--icon)) / 2) 9px;
+}
+.ph-widget-card {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  padding: 0 14px 0 18px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #fff;
+  text-align: left;
+  transition: filter 0.15s;
+}
+.ph-widget-text {
+  flex: 1;
+  min-width: 0;
+  align-self: center;
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--ink-2);
+}
+.ph-widget-text strong {
+  display: block;
+  margin-bottom: 4px;
+  text-wrap: balance;
+  font-size: 20px;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.ph-widget-card img {
+  align-self: end;
+  height: 94%;
+  width: auto;
+  object-fit: contain;
+}
+.ph-dots {
+  flex: none;
+  height: 26px;
+  display: flex;
+  justify-content: center;
+}
+.ph-dots button {
+  width: 24px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+}
+.ph-dots button::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  transition: background 0.2s;
+}
+.ph-dots button[aria-current]::before {
+  background: #fff;
+}
+.ph-dock {
+  flex: none;
+  display: flex;
+  justify-content: space-around;
+  margin: 0 12px;
+  padding: 13px 2px;
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.28);
+  -webkit-backdrop-filter: blur(24px) saturate(1.5);
+  backdrop-filter: blur(24px) saturate(1.5);
+}
+
+@media (max-width: 349px) {
+  .ph-home {
+    --icon: 54px;
+  }
+}
+@media (min-width: 600px) {
+  .ph-page {
+    padding: 0 28px;
+  }
+  .ph-dock {
+    align-self: center;
+    gap: 26px;
+    padding: 12px 18px;
+  }
+}
+@media (min-width: 600px) and (max-height: 500px) {
+  .ph-home {
+    --icon: 54px;
+    padding-top: 10px;
+  }
+  .ph-dock {
+    padding: 8px 16px;
+    border-radius: 24px;
+  }
+  .ph-dots {
+    height: 18px;
+  }
+}
+@media (min-width: 600px) and (min-height: 501px) {
+  .ph-home {
+    --icon: 76px;
+    padding-top: calc(var(--safe-t) + 36px);
+  }
+  .ph-page {
+    padding: 0 6%;
+  }
+  .ph-label {
+    font-size: 13px;
+  }
+  .ph-icon,
+  .ph-widget {
+    gap: 7px;
+  }
+  .ph-widget-card {
+    padding: 0 26px 0 30px;
+  }
+  .ph-widget-text {
+    font-size: 17px;
+  }
+  .ph-widget-text strong {
+    font-size: 28px;
+  }
+}
+
+/* ---------- App shell ---------- */
+
+.ph-app {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  outline: none;
+  will-change: transform, clip-path;
+}
+.ph-app-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: var(--safe-t) var(--safe-r) 0 var(--safe-l);
+}
+.ph-homebar {
+  position: relative;
+  flex: none;
+  height: calc(28px + var(--safe-b));
+  display: flex;
+  justify-content: center;
+  padding-top: 12px;
+  touch-action: none;
+  cursor: pointer;
+}
+/* A taller target than it looks: reaches up over the app a little */
+.ph-homebar::before {
+  content: "";
+  position: absolute;
+  inset: -16px 28% 0;
+}
+.ph-homebar span {
+  width: 138px;
+  height: 5px;
+  border-radius: 3px;
+  background: #000;
+  animation: ph-nudge 0.7s 0.9s var(--ease) 2 alternate;
+}
+.ph-app.is-dark .ph-homebar span,
+.ph-app:has(.ph-viewer) .ph-homebar span {
+  background: #fff;
+}
+/* Carry the open page's colour down behind the home bar */
+.ph-app:has(.ph-viewer) {
+  background: #000 !important;
+}
+.ph-app:has(.ph-detail:not(.is-leaving)) {
+  background: #fff !important;
+}
+.ph-app:has(.is-split) {
+  background: linear-gradient(
+      90deg,
+      var(--grouped) 319px,
+      var(--line) 319px 320px,
+      #fff 320px
+    )
+    var(--safe-l) 0 !important;
+}
+/* Points out the way home each time an app opens */
+@keyframes ph-nudge {
+  to {
+    transform: translateY(-7px);
+  }
+}
+.ph-cover {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- Navigation ---------- */
+
+.ph-stack,
+.ph-screen {
+  position: absolute;
+  inset: 0;
+}
+.ph-stack {
+  overflow: hidden;
+}
+.ph-pane {
+  position: absolute;
+  inset: 0;
+  background: var(--grouped);
+  transition: transform 0.34s var(--ease);
+}
+.ph-pane.is-under {
+  transform: translateX(-28%);
+}
+.ph-detail {
+  background: #fff;
+  animation: ph-push 0.34s var(--ease);
+}
+.ph-detail.is-leaving {
+  transform: translateX(100%);
+}
+@keyframes ph-push {
+  from {
+    transform: translateX(100%);
+  }
+}
+.ph-stack.is-split {
+  display: flex;
+}
+.ph-stack.is-split .ph-pane {
+  position: relative;
+  inset: auto;
+  flex: 1;
+  transform: none;
+  animation: none;
+}
+.ph-stack.is-split .ph-pane:first-child {
+  flex: 0 0 320px;
+  border-right: 1px solid var(--line);
+}
+.ph-screen {
+  display: flex;
+  flex-direction: column;
+}
+.ph-navbar {
+  position: relative;
+  flex: none;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+.ph-navbar.is-scrolled {
+  border-color: var(--line);
+}
+.ph-navbar-title {
+  position: absolute;
+  inset-inline: 80px;
+  text-align: center;
+  font-weight: 600;
+  transition: opacity 0.2s;
+}
+.ph-navbar-title[aria-hidden="true"] {
+  opacity: 0;
+}
+.ph-back {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px 0 6px;
+  color: var(--blue);
+}
+.ph-back svg {
+  width: 28px;
+  height: 28px;
+}
+.ph-notes .ph-back {
+  color: #8f6200;
+}
+.ph-back:active,
+.ph-text-button:active {
+  opacity: 0.4;
+}
+.ph-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.ph-large-title {
+  padding: 2px 16px 10px;
+  font-size: 34px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.ph-group {
+  margin: 8px 16px 28px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+.ph-group li + li .ph-row-label {
+  box-shadow: 0 -1px var(--line);
+}
+.ph-row {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 12px 0 16px;
+  text-align: left;
+}
+.ph-row:active {
+  background: #dcdce1;
+}
+.is-split .ph-row[aria-current] {
+  background: #e3e3e9;
+}
+.is-split .ph-row[aria-current] .ph-row-label,
+.is-split li:has([aria-current]) + li .ph-row-label {
+  box-shadow: none;
+}
+.ph-row:focus-visible {
+  outline-offset: -3px;
+}
+.ph-row-icon {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  color: #fff;
+}
+.ph-row-icon svg {
+  width: 19px;
+  height: 19px;
+}
+.ph-row-label {
+  flex: 1;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+}
+.ph-row-end {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: #a5a5ab;
+}
+
+/* ---------- About, Notes: desktop pages reused as documents ---------- */
+
+.ph-doc,
+.ph-note {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 4px 20px 40px;
+}
+.ph-doc a {
+  color: var(--blue);
+}
+.ph-doc li {
+  margin: 6px 0 6px 20px;
+}
+.ph-doc h3 {
+  line-height: 1.5;
+}
+/* Their rules are drawn with long runs of characters that don't wrap */
+.ph-doc h3:not([class]),
+.ph-doc h3[class=""] {
+  overflow: hidden;
+  white-space: nowrap;
+}
+.ph-doc .text-sm {
+  font-size: 16px;
+  line-height: 1.45;
+  margin-bottom: 10px;
+}
+.ph-doc .text-xs {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+.ph-note .fixed {
+  display: none;
+}
+.ph-note section {
+  margin: 0 0 10px;
+  font-size: 17px;
+  line-height: 1.45;
+}
+.ph-note section.text-2xl {
+  margin-bottom: 14px;
+  font-size: 26px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+/* ---------- Photos ---------- */
+
+.ph-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(max(110px, 14%), 1fr));
+  gap: 2px;
+}
+.ph-photo-grid button {
+  aspect-ratio: 1;
+  background: #e5e5ea;
+}
+.ph-photo-grid button:focus-visible {
+  outline-offset: -3px;
+}
+.ph-photo-grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ph-viewer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: #000;
+  color: #fff;
+  animation: ph-appear 0.2s;
+}
+@keyframes ph-appear {
+  from {
+    opacity: 0;
+  }
+}
+.ph-viewer header {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.ph-viewer header span {
+  position: absolute;
+  inset-inline: 100px;
+  text-align: center;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.ph-viewer .ph-back {
+  color: #4da3ff;
+}
+.ph-strip {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: auto hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  outline: none;
+}
+.ph-strip::-webkit-scrollbar {
+  display: none;
+}
+.ph-strip > div {
+  flex: 0 0 100%;
+  height: 100%;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+.ph-strip img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ---------- Mail ---------- */
+
+.ph-mail {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+.ph-mail header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0 8px;
+}
+.ph-mail h2 {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 30px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.ph-send {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+.ph-send svg {
+  width: 34px;
+  height: 34px;
+  padding: 6px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #fff;
+  stroke-width: 3;
+}
+.ph-send:disabled svg {
+  background: #8e8e93;
+  animation: ph-pulse 0.7s infinite alternate;
+}
+@keyframes ph-pulse {
+  to {
+    opacity: 0.4;
+  }
+}
+.ph-field {
+  flex: none;
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-2);
+}
+.ph-field input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  background: none;
+  color: var(--ink);
+}
+.ph-address {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.ph-mail textarea {
+  flex: 1;
+  min-height: 80px;
+  padding: 14px 0;
+  resize: none;
+  background: none;
+}
+.ph-mail input,
+.ph-mail textarea {
+  outline: none;
+  caret-color: var(--blue);
+}
+.ph-mail ::placeholder,
+.ph-bland ::placeholder {
+  color: #72727a;
+  opacity: 1;
+}
+.ph-field-error,
+.ph-mail-error {
+  flex: none;
+  padding: 8px 0;
+  font-size: 15px;
+  color: #c4221a;
+}
+.ph-mail-error a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.ph-notice {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 32px;
+  text-align: center;
+  color: var(--ink-2);
+}
+.ph-notice h2 {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.ph-text-button {
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 0 16px;
+  color: var(--blue);
+}
+
+/* ---------- Contacts ---------- */
+
+.ph-contact .ph-navbar {
+  min-height: 20px;
+}
+.ph-contact .ph-scroll {
+  padding: 0 16px 24px;
+  text-align: center;
+}
+.ph-contact .ph-scroll > * {
+  max-width: 460px;
+  margin-inline: auto;
+}
+.ph-contact-photo {
+  width: 132px;
+  height: 132px;
+}
+.ph-contact h2 {
+  margin: 10px 0 18px;
+  font-size: 28px;
+  letter-spacing: -0.01em;
+}
+.ph-contact-actions {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.ph-contact-actions button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 10px 0 8px;
+  border-radius: 11px;
+  background: #fff;
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--blue);
+}
+.ph-contact-actions button:disabled {
+  color: #8a8a90;
+}
+.ph-contact-actions svg {
+  width: 22px;
+  height: 22px;
+}
+.ph-card {
+  margin-bottom: 12px;
+  padding: 11px 16px;
+  border-radius: 12px;
+  background: #fff;
+  text-align: left;
+}
+.ph-card dt {
+  font-size: 14px;
+}
+.ph-card dd + dt {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.ph-card button {
+  color: var(--blue);
+  padding: 4px 0;
+  margin: -4px 0;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Terminal ---------- */
+
+.ph-terminal {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: #000;
+  color: #4bd12a;
+  font: 14px/1.6 deja-vu, ui-monospace, monospace;
+}
+.ph-terminal-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px 14px 8px;
+}
+.ph-terminal-scroll p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ph-terminal a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ph-terminal form {
+  display: flex;
+  align-items: center;
+  white-space: pre;
+}
+/* The real caret takes over once the keyboard is up */
+.ph-terminal form:focus-within .terminal-cursor {
+  display: none;
+}
+.ph-terminal input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  background: none;
+  outline: none;
+  caret-color: #4bd12a;
+  /* Under 16px, iPhones zoom the page when the field is focused */
+  font-size: 16px;
+}
+.ph-terminal-keys {
+  flex: none;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 8px 14px;
+  scrollbar-width: none;
+}
+.ph-terminal-keys::-webkit-scrollbar {
+  display: none;
+}
+.ph-terminal-keys button {
+  flex: none;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 9px;
+  background: #1d2a1a;
+  font-size: 13px;
+}
+.ph-terminal-keys button:active {
+  background: #2d4527;
+}
+
+/* ---------- Bland ---------- */
+
+.ph-bland {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: clamp(16px, 7vh, 72px);
+  overflow-y: auto;
+  text-align: center;
+  color: #151515;
+}
+.ph-bland h2 {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.ph-bland > p {
+  padding: 4px 24px;
+}
+.ph-bland form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(320px, 100% - 48px);
+  margin-top: 16px;
+}
+.ph-bland input {
+  height: 56px;
+  border: 1px solid #151515;
+  border-radius: 12px;
+  background: #fffdf5;
+  text-align: center;
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+}
+.ph-bland form button {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 12px;
+  background: #ca071a;
+  color: #fff;
+  font-weight: 600;
+}
+.ph-bland form button:active {
+  background: #aa071a;
+}
+.ph-bland form button:disabled {
+  opacity: 0.6;
+}
+.ph-bland form svg {
+  width: 20px;
+  height: 20px;
+}
+.ph-bland-status {
+  min-height: 34px;
+  font-size: 15px;
+}
+.ph-bland-status.is-error {
+  color: #b00618;
+}
+.ph-bland video {
+  flex: 1 0 200px;
+  min-height: 0;
+  width: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Trash ---------- */
+
+.ph-trash .ph-scroll > div:last-child {
+  height: auto;
+  padding: 4px 10px 24px;
+  overflow: visible;
+}
+.ph-trash .ph-scroll > div:last-child > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  justify-items: center;
+  gap: 14px 0;
+  height: auto;
+}
+.ph-trash .ph-scroll > div:last-child > div > div {
+  height: auto;
+  min-height: 100px;
+  width: 80px;
+  margin: 0;
+  padding: 4px 0 6px;
+}
+.ph-trash .ph-scroll p {
+  width: 74px;
+  margin-top: 4px;
+  line-height: 1.25;
+}
+
+/* ---------- Embedded sites ---------- */
+
+.ph-web,
+.ph-launch {
+  position: absolute;
+  inset: 0;
+}
+.is-dark .ph-app-body,
+.is-dark .ph-web {
+  background: inherit;
+}
+.ph-web > iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.ph-launch {
+  --icon: 88px;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+.is-dark .ph-launch {
+  background: inherit;
+}
+.ph-launch.is-done {
+  opacity: 0;
+  visibility: hidden;
+}
+.ph-banner {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  max-width: 420px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 14px;
+  border-radius: 24px;
+  background: rgba(248, 248, 250, 0.96);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.3;
+  animation: ph-drop 0.5s 0.7s var(--ease) backwards;
+}
+.ph-banner img {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+}
+.ph-banner strong {
+  display: block;
+}
+@keyframes ph-drop {
+  from {
+    transform: translateY(-140%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ph-root *,
+  .ph-root *::before {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}

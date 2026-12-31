@@ -1,7 +1,10 @@
 /** @type {import('tailwindcss').Config} */
 export default {
     darkMode: ["class"],
-    content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
+    content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}",
+    // Styled by its own phone.css; keeps its words out of the desktop CSS
+    "!./src/components/phone/**",
+  ],
   theme: {
   	extend: {
   		borderRadius: {
