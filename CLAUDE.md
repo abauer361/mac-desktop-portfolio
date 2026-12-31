@@ -104,7 +104,7 @@ Small screens (768px and under) and touch devices get an iOS-style experience in
 - **backStack.js**: Makes the browser's back button and gesture close pages and apps
 - **chrome.js**: Background color behind each app and its home bar
 - **ui.jsx**: Navigation screens and grouped lists
-- **links.js**: Links that open in place so iOS can hand them to an installed app (LinkedIn)
+- **links.js**, **AppLinkFallback.jsx**: Links straight to an installed app (LinkedIn), and the banner offering the website when that app is missing
 - **apps/VSCode.jsx**: Browses this repo's own source, bundled at build time. Root files are listed by name; don't widen that to a wildcard, or private files could be published
 - **phone.css**: All phone styles, as `ph-` classes. Tailwind doesn't scan this folder, so utility classes only work here if the desktop also uses them
 - **src/phone-wallpaper.css**: Small wallpaper for these devices, loaded with the page
