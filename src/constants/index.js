@@ -108,6 +108,5 @@ export const desktopApps = [
   {
     photo: mil,
     label: "Mil",
-    externalLink: "https://trymil.vercel.app/",
   },
 ];
