@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from "react";
-import { opensNativeApp } from "./links";
+import { appLinkFor } from "./links";
 import { dockApps, findApp, gridApps } from "./registry";
 import headshot from "../../images/phone/headshot.webp";
 
@@ -42,13 +42,14 @@ const AppIcon = ({ app, onOpen, isLabeled }) => {
   );
 
   if (app.externalLink) {
+    const appLink = appLinkFor(app.externalLink);
     return (
       <a
         className="ph-icon"
-        href={app.externalLink}
-        {...(opensNativeApp(app.externalLink)
-          ? { "aria-label": app.label }
+        {...(appLink
+          ? { href: appLink, "aria-label": app.label }
           : {
+              href: app.externalLink,
               target: "_blank",
               rel: "noreferrer",
               "aria-label": `${app.label}, opens in a new tab`,

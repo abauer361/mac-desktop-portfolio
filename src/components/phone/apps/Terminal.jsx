@@ -7,16 +7,17 @@ import {
   accomplishments,
   interests,
 } from "../../apps/terminalCommands";
-import { opensNativeApp } from "../links";
+import { appLinkFor } from "../links";
 
 const PROMPT = "andrew-iphone ~ % ";
 const NEEDS_CD =
   "Try using cd before trying to access a certain file ie. cd socials";
 
 const openInApps = (html) =>
-  html.replace(/(href="([^"]+)") target="_blank"/g, (link, href, url) =>
-    opensNativeApp(url) ? href : link
-  );
+  html.replace(/href="([^"]+)" target="_blank"/g, (link, url) => {
+    const appLink = appLinkFor(url);
+    return appLink ? `href="${appLink}"` : link;
+  });
 
 // Same commands and replies as the desktop's apps/Terminal.jsx
 const replies = {

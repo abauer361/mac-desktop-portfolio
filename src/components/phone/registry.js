@@ -34,5 +34,7 @@ const apps = everyApp
 const dockLabels = ["About Andrew", "Contact Me", "Photos", "Safari"];
 
 export const findApp = (label) => apps.find((app) => app.label === label);
+export const appForLink = (url) =>
+  apps.find((app) => app.externalLink?.startsWith(url));
 export const dockApps = dockLabels.map(findApp).filter(Boolean);
 export const gridApps = apps.filter((app) => !dockLabels.includes(app.label));

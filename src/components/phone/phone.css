@@ -1168,6 +1168,10 @@
   line-height: 1.3;
   animation: ph-drop 0.5s 0.7s var(--ease) backwards;
 }
+.ph-banner.is-top {
+  top: calc(var(--safe-t) + 8px);
+  animation-delay: 0s;
+}
 .ph-banner img {
   width: 38px;
   height: 38px;

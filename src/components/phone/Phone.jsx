@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import "./phone.css";
 import HomeScreen from "./HomeScreen";
 import AppLayer from "./AppLayer";
+import AppLinkFallback from "./AppLinkFallback";
 import { clearBack, listenForBack, pushBack } from "./backStack";
 import { chromeFor } from "./chrome";
 import { findApp } from "./registry";
@@ -77,6 +78,7 @@ const Phone = () => {
           onClosed={handleClosed}
         />
       )}
+      <AppLinkFallback />
     </div>
   );
 };
